@@ -8,6 +8,7 @@
 *   PWM18 = ESP32 GPIO18 (servo signal, 50Hz)
 *
 * ---------- Power ----------
+
 V3V3 3V3 0 DC 3.3
 V5V  5V  0 DC 5
 
