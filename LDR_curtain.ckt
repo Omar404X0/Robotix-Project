@@ -1,0 +1,33 @@
+* LDR Curtain System - ESP32 + LDR (voltage divider) + Servo
+*
+* Nets:
+*   3V3   = ESP32 3.3V pin
+*   5V    = ESP32 VIN/5V pin (servo power)
+*   GND   = common ground
+*   ADC34 = ESP32 GPIO34 (ADC input, reads LDR divider)
+*   PWM18 = ESP32 GPIO18 (servo signal, 50Hz)
+*
+* ---------- Power ----------
+V3V3 3V3 0 DC 3.3
+V5V  5V  0 DC 5
+
+* ---------- LDR voltage divider ----------
+* 3V3 -> LDR -> ADC34 -> 10k -> GND
+* LDR modelled as a resistor: ~1k (bright) to ~100k (dark). Change to sweep.
+RLDR 3V3 ADC34 10k
+RFIX ADC34 0    10k
+
+* ESP32 ADC input (high impedance)
+RADC ADC34 0 10Meg
+
+* ---------- Servo ----------
+* Servo modelled as a load on 5V plus a signal input from GPIO18
+RSERVO_PWR 5V 0 50
+RSERVO_SIG PWM18 0 100k
+* 50Hz PWM source standing in for the ESP32 output (pulse 0.5ms - 2.5ms)
+VPWM PWM18 0 PULSE(0 3.3 0 1n 1n 1.5m 20m)
+
+* ---------- Analysis ----------
+.op
+.tran 1m 100m
+.end
