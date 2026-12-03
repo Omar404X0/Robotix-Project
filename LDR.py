@@ -13,6 +13,7 @@ UPDATE_INTERVAL_MS = 200    # زمن التحديث بالمللي ثانية
 INVERT_LDR         = False  # False لتوصيلة الـ Voltage Divider الحقيقية
 DEBUG_MODE         = True   # خليها False وقت الدمج مع التيم لتقليل الطباعة
 
+
 # ================= تعريف الـ Pins =================
 ldr = ADC(Pin(34))
 ldr.atten(ADC.ATTN_11DB)    # يقرأ مدى الجهد الكامل حتى 3.3V
